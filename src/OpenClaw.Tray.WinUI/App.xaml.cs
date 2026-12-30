@@ -375,6 +375,12 @@ public partial class App : Application, OpenClawTray.Services.IAppCommands, IPer
 
         // Language override for localization testing (e.g., OPENCLAW_LANGUAGE=zh-CN)
         var langOverride = Environment.GetEnvironmentVariable("OPENCLAW_LANGUAGE");
+        // Personal Hungarian build: default to Hungarian whatever the Windows language order is.
+        if (string.IsNullOrEmpty(langOverride))
+        {
+            langOverride = "hu-hu";
+            Microsoft.Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = "hu-HU";
+        }
         if (!string.IsNullOrEmpty(langOverride))
         {
             // SECURITY: Whitelist known locale codes to prevent locale injection
