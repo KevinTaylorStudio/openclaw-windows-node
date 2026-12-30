@@ -35,6 +35,12 @@
              CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <!-- x:Uid in this library resolves against its own resource map, so it needs the shared strings too -->
+  <ItemGroup>
+    <PRIResource Include="..\OpenClaw.Tray.WinUI\Strings\**\*.resw"
+                 Link="Strings\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
   <!-- Bundle default config -->
   <ItemGroup>
     <Content Include="..\OpenClaw.SetupEngine\default-config.json"
